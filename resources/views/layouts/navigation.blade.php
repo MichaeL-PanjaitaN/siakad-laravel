@@ -32,6 +32,10 @@
     :active="request()->routeIs('jadwal-kuliah.*')">
     Jadwal Kuliah
 </x-nav-link>
+<x-nav-link :href="route('dosen.index')"
+    :active="request()->routeIs('dosen.*')">
+    Data Dosen
+</x-nav-link>
                 </div>
             </div>
 
@@ -105,6 +109,10 @@
 <x-responsive-nav-link :href="route('jadwal-kuliah.index')"
     :active="request()->routeIs('jadwal-kuliah.*')">
     Jadwal Kuliah
+</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('dosen.index')"
+    :active="request()->routeIs('dosen.*')">
+    Data Dosen
 </x-responsive-nav-link>
         </div>
 
