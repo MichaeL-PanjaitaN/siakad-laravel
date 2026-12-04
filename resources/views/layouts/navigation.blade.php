@@ -36,6 +36,10 @@
     :active="request()->routeIs('dosen.*')">
     Data Dosen
 </x-nav-link>
+<x-nav-link :href="route('nilai.index')"
+    :active="request()->routeIs('nilai.*')">
+    Nilai Mahasiswa
+</x-nav-link>
                 </div>
             </div>
 
@@ -113,6 +117,10 @@
 <x-responsive-nav-link :href="route('dosen.index')"
     :active="request()->routeIs('dosen.*')">
     Data Dosen
+</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('nilai.index')"
+    :active="request()->routeIs('nilai.*')">
+    Nilai Mahasiswa
 </x-responsive-nav-link>
         </div>
 

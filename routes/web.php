@@ -5,6 +5,7 @@ use App\Http\Controllers\JadwalKuliahController;
 use App\Http\Controllers\DosenController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NilaiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,6 +30,7 @@ Route::delete('/krs/{kr}', [KrsController::class, 'destroy'])->name('krs.destroy
 Route::resource('jadwal-kuliah', JadwalKuliahController::class)
     ->except(['show']);
     Route::resource('dosen', DosenController::class)->except(['show']);
+    Route::resource('nilai', NilaiController::class)->except(['show']);
 });
 
 require __DIR__.'/auth.php';
