@@ -46,6 +46,9 @@
 <x-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
     Pengumuman
 </x-nav-link>
+<x-nav-link :href="route('transkrip.index')" :active="request()->routeIs('transkrip.*')">
+    Transkrip Nilai
+</x-nav-link>
                 </div>
             </div>
 
@@ -133,6 +136,9 @@
 </x-responsive-nav-link>
 <x-responsive-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
     Pengumuman
+</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('transkrip.index')" :active="request()->routeIs('transkrip.*')">
+    Transkrip Nilai
 </x-responsive-nav-link>
         </div>
 
