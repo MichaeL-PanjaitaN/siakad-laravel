@@ -6,6 +6,7 @@ use App\Http\Controllers\DosenController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\NilaiController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,7 @@ Route::resource('jadwal-kuliah', JadwalKuliahController::class)
     Route::resource('dosen', DosenController::class)->except(['show']);
     Route::resource('nilai', NilaiController::class)->except(['show']);
     Route::resource('absensi', AbsensiController::class)->except(['show']);
+    Route::resource('pengumuman', PengumumanController::class)->except(['show']);
 });
 
 require __DIR__.'/auth.php';
