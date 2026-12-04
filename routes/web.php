@@ -1,6 +1,7 @@
 <?php
 use App\Http\Controllers\MataKuliahController;
 use App\Http\Controllers\KrsController;
+use App\Http\Controllers\JadwalKuliahController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/krs', [KrsController::class, 'index'])->name('krs.index');
 Route::post('/krs', [KrsController::class, 'store'])->name('krs.store');
 Route::delete('/krs/{kr}', [KrsController::class, 'destroy'])->name('krs.destroy');
+Route::resource('jadwal-kuliah', JadwalKuliahController::class)
+    ->except(['show']);
 });
 
 require __DIR__.'/auth.php';
