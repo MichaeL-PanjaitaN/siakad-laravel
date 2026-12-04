@@ -24,6 +24,10 @@
     :active="request()->routeIs('mahasiswa.*')">
     Mahasiswa
 </x-nav-link>
+<x-nav-link :href="route('krs.index')"
+    :active="request()->routeIs('krs.*')">
+    KRS
+</x-nav-link>
                 </div>
             </div>
 
@@ -89,6 +93,10 @@
             <x-responsive-nav-link :href="route('mahasiswa.index')"
     :active="request()->routeIs('mahasiswa.*')">
     Mahasiswa
+</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('krs.index')"
+    :active="request()->routeIs('krs.*')">
+    KRS
 </x-responsive-nav-link>
         </div>
 
