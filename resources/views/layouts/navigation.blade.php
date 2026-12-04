@@ -43,6 +43,9 @@
 <x-nav-link :href="route('absensi.index')" :active="request()->routeIs('absensi.*')">
     Absensi Mahasiswa
 </x-nav-link>
+<x-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
+    Pengumuman
+</x-nav-link>
                 </div>
             </div>
 
@@ -127,6 +130,9 @@
 </x-responsive-nav-link>
 <x-responsive-nav-link :href="route('absensi.index')" :active="request()->routeIs('absensi.*')">
     Absensi Mahasiswa
+</x-responsive-nav-link>
+<x-responsive-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
+    Pengumuman
 </x-responsive-nav-link>
         </div>
 
