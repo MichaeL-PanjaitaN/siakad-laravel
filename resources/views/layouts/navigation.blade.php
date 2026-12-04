@@ -1,4 +1,9 @@
+
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+    @php
+        $role = Auth::user()->role;
+    @endphp
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
             <div class="flex">
@@ -11,44 +16,87 @@
 
                 <!-- Menu Desktop -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')"
-                        :active="request()->routeIs('dashboard')">
+
+                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Dashboard
                     </x-nav-link>
 
-                    <x-nav-link :href="route('mata-kuliah.index')"
-                        :active="request()->routeIs('mata-kuliah.*')">
-                        Mata Kuliah
-                    </x-nav-link>
-                    <x-nav-link :href="route('mahasiswa.index')"
-    :active="request()->routeIs('mahasiswa.*')">
-    Mahasiswa
-</x-nav-link>
-<x-nav-link :href="route('krs.index')"
-    :active="request()->routeIs('krs.*')">
-    KRS
-</x-nav-link>
-<x-nav-link :href="route('jadwal-kuliah.index')"
-    :active="request()->routeIs('jadwal-kuliah.*')">
-    Jadwal Kuliah
-</x-nav-link>
-<x-nav-link :href="route('dosen.index')"
-    :active="request()->routeIs('dosen.*')">
-    Data Dosen
-</x-nav-link>
-<x-nav-link :href="route('nilai.index')"
-    :active="request()->routeIs('nilai.*')">
-    Nilai Mahasiswa
-</x-nav-link>
-<x-nav-link :href="route('absensi.index')" :active="request()->routeIs('absensi.*')">
-    Absensi Mahasiswa
-</x-nav-link>
-<x-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
-    Pengumuman
-</x-nav-link>
-<x-nav-link :href="route('transkrip.index')" :active="request()->routeIs('transkrip.*')">
-    Transkrip Nilai
-</x-nav-link>
+                    @if ($role === 'admin')
+                        <x-nav-link :href="route('mata-kuliah.index')" :active="request()->routeIs('mata-kuliah.*')">
+                            Mata Kuliah
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('mahasiswa.index')" :active="request()->routeIs('mahasiswa.*')">
+                            Mahasiswa
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('krs.index')" :active="request()->routeIs('krs.*')">
+                            KRS
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('jadwal-kuliah.index')" :active="request()->routeIs('jadwal-kuliah.*')">
+                            Jadwal Kuliah
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('dosen.index')" :active="request()->routeIs('dosen.*')">
+                            Data Dosen
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('nilai.index')" :active="request()->routeIs('nilai.*')">
+                            Nilai Mahasiswa
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('absensi.index')" :active="request()->routeIs('absensi.*')">
+                            Absensi Mahasiswa
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
+                            Pengumuman
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('transkrip.index')" :active="request()->routeIs('transkrip.*')">
+                            Transkrip Nilai
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('manajemen-pengguna.index')" :active="request()->routeIs('manajemen-pengguna.*')">
+                            Manajemen Pengguna
+                        </x-nav-link>
+
+                    @elseif ($role === 'dosen')
+                        <x-nav-link :href="route('jadwal-kuliah.index')" :active="request()->routeIs('jadwal-kuliah.*')">
+                            Jadwal Kuliah
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('nilai.index')" :active="request()->routeIs('nilai.*')">
+                            Kelola Nilai
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('absensi.index')" :active="request()->routeIs('absensi.*')">
+                            Kelola Absensi
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
+                            Pengumuman
+                        </x-nav-link>
+
+                    @elseif ($role === 'mahasiswa')
+                        <x-nav-link :href="route('krs.index')" :active="request()->routeIs('krs.*')">
+                            KRS Saya
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('jadwal-kuliah.index')" :active="request()->routeIs('jadwal-kuliah.*')">
+                            Jadwal Kuliah
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
+                            Pengumuman
+                        </x-nav-link>
+
+                        <x-nav-link :href="route('transkrip.index')" :active="request()->routeIs('transkrip.*')">
+                            Transkrip Nilai
+                        </x-nav-link>
+                    @endif
+
                 </div>
             </div>
 
@@ -67,6 +115,10 @@
                     </x-slot>
 
                     <x-slot name="content">
+                        <div class="px-4 py-2 text-xs text-gray-500 uppercase">
+                            Role: {{ ucfirst($role) }}
+                        </div>
+
                         <x-dropdown-link :href="route('profile.edit')">
                             Profile
                         </x-dropdown-link>
@@ -102,44 +154,36 @@
     <!-- Menu Mobile -->
     <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')"
-                :active="request()->routeIs('dashboard')">
+
+            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 Dashboard
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('mata-kuliah.index')"
-                :active="request()->routeIs('mata-kuliah.*')">
-                Mata Kuliah
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('mahasiswa.index')"
-    :active="request()->routeIs('mahasiswa.*')">
-    Mahasiswa
-</x-responsive-nav-link>
-<x-responsive-nav-link :href="route('krs.index')"
-    :active="request()->routeIs('krs.*')">
-    KRS
-</x-responsive-nav-link>
-<x-responsive-nav-link :href="route('jadwal-kuliah.index')"
-    :active="request()->routeIs('jadwal-kuliah.*')">
-    Jadwal Kuliah
-</x-responsive-nav-link>
-<x-responsive-nav-link :href="route('dosen.index')"
-    :active="request()->routeIs('dosen.*')">
-    Data Dosen
-</x-responsive-nav-link>
-<x-responsive-nav-link :href="route('nilai.index')"
-    :active="request()->routeIs('nilai.*')">
-    Nilai Mahasiswa
-</x-responsive-nav-link>
-<x-responsive-nav-link :href="route('absensi.index')" :active="request()->routeIs('absensi.*')">
-    Absensi Mahasiswa
-</x-responsive-nav-link>
-<x-responsive-nav-link :href="route('pengumuman.index')" :active="request()->routeIs('pengumuman.*')">
-    Pengumuman
-</x-responsive-nav-link>
-<x-responsive-nav-link :href="route('transkrip.index')" :active="request()->routeIs('transkrip.*')">
-    Transkrip Nilai
-</x-responsive-nav-link>
+            @if ($role === 'admin')
+                <x-responsive-nav-link :href="route('mata-kuliah.index')">Mata Kuliah</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('mahasiswa.index')">Mahasiswa</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('krs.index')">KRS</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('jadwal-kuliah.index')">Jadwal Kuliah</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('dosen.index')">Data Dosen</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('nilai.index')">Nilai Mahasiswa</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('absensi.index')">Absensi Mahasiswa</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('pengumuman.index')">Pengumuman</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('transkrip.index')">Transkrip Nilai</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('manajemen-pengguna.index')">Manajemen Pengguna</x-responsive-nav-link>
+
+            @elseif ($role === 'dosen')
+                <x-responsive-nav-link :href="route('jadwal-kuliah.index')">Jadwal Kuliah</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('nilai.index')">Kelola Nilai</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('absensi.index')">Kelola Absensi</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('pengumuman.index')">Pengumuman</x-responsive-nav-link>
+
+            @elseif ($role === 'mahasiswa')
+                <x-responsive-nav-link :href="route('krs.index')">KRS Saya</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('jadwal-kuliah.index')">Jadwal Kuliah</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('pengumuman.index')">Pengumuman</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('transkrip.index')">Transkrip Nilai</x-responsive-nav-link>
+            @endif
+
         </div>
 
         <!-- Pengaturan Akun Mobile -->
@@ -147,6 +191,7 @@
             <div class="px-4">
                 <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
                 <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                <div class="text-xs text-gray-500 mt-1">Role: {{ ucfirst($role) }}</div>
             </div>
 
             <div class="mt-3 space-y-1">
