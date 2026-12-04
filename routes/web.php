@@ -8,6 +8,7 @@ use App\Http\Controllers\AbsensiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\NilaiController;
+use App\Http\Controllers\TranskripController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -35,6 +36,8 @@ Route::resource('jadwal-kuliah', JadwalKuliahController::class)
     Route::resource('nilai', NilaiController::class)->except(['show']);
     Route::resource('absensi', AbsensiController::class)->except(['show']);
     Route::resource('pengumuman', PengumumanController::class)->except(['show']);
+    Route::get('/transkrip', [TranskripController::class, 'index'])
+    ->name('transkrip.index');
 });
 
 require __DIR__.'/auth.php';
